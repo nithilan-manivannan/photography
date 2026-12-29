@@ -81,6 +81,7 @@
     'Topslip diptych II · left','Topslip diptych II · right',
     'Mangalore diptych · left','Mangalore diptych · right',
     'Pollachi diptych · left','Pollachi diptych · right',
+    'Pondicherry photograph 01','Pondicherry photograph 02',
     'Poolside diptych · left','Poolside diptych · right'
   ]);
   photos.forEach(photo => { if (PAIRED_TITLES.has(photo.title)) photo.paired = true; });
@@ -167,6 +168,7 @@
         const index = photos.indexOf(photo);
         const card = document.createElement('article');
         card.className = photo.paired ? 'photo-card is-paired' : 'photo-card';
+        if (photo.paired) card.classList.add([...PAIRED_TITLES].indexOf(photo.title) % 2 ? 'pair-right' : 'pair-left');
         card.tabIndex = 0;
         card.setAttribute('role','button');
         card.setAttribute('aria-label',`View ${photo.title}, ${photo.category}`);
@@ -209,7 +211,12 @@
   document.querySelector('#lightboxClose').addEventListener('click', () => lightbox.close());
   document.querySelector('#lightboxPrev').addEventListener('click', () => moveLightbox(-1));
   document.querySelector('#lightboxNext').addEventListener('click', () => moveLightbox(1));
-  lightbox.addEventListener('click', event => { if (event.target === lightbox) lightbox.close(); });
+  lightbox.addEventListener('click', event => {
+    if (event.target !== lightbox) return;
+    const box = lightbox.getBoundingClientRect();
+    const outside = event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom;
+    if (outside) lightbox.close();
+  });
   document.addEventListener('keydown', event => {
     if (!lightbox.open) return;
     if (event.key === 'ArrowLeft') moveLightbox(-1);

@@ -965,3 +965,22 @@ body::after{
 
 /* anchors clear the glass dock by measurement, not by magic number */
 html{scroll-padding-top:var(--anchor-offset,156px)}
+
+/* ── Viewer: close on top, photo, then both arrows together ── */
+.lightbox[open]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  grid-template-areas:"close close" "photo photo" "prev next";gap:12px;padding:14px;max-height:96dvh}
+.lightbox[open] figure{grid-area:photo;min-width:0;min-height:0}
+.lightbox[open] figure img{max-width:100%;max-height:calc(96dvh - 160px)}
+.lightbox[open] .lightbox-close,.lightbox[open] .lightbox-nav{position:static}
+.lightbox[open] .lightbox-close{grid-area:close;justify-self:end}
+.lightbox[open] .lightbox-prev{grid-area:prev;justify-self:end}
+.lightbox[open] .lightbox-next{grid-area:next;justify-self:start}
+
+/* ── Phone: split photos sit as equal halves. Nothing else in the layout changes. ── */
+@media(max-width:640px){
+  .gallery-grid .photo-card.is-paired:nth-child(n){grid-column:span 2!important;margin:0}
+  .gallery-grid .photo-card.pair-left:nth-child(n){margin:0 -3px 0 0}
+  .gallery-grid .photo-card.pair-right:nth-child(n){margin:0 0 0 -3px}
+  /* a pair that would start mid-row: the photo before it takes the whole row */
+  .gallery-grid .photo-card:not(.is-paired):has(+ .pair-left:nth-child(even)){grid-column:1/-1!important;margin-top:0}
+}
