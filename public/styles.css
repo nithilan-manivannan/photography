@@ -984,3 +984,17 @@ html{scroll-padding-top:var(--anchor-offset,156px)}
   /* a pair that would start mid-row: the photo before it takes the whole row */
   .gallery-grid .photo-card:not(.is-paired):has(+ .pair-left:nth-child(even)){grid-column:1/-1!important;margin-top:0}
 }
+
+/* Kavvai sunset: make selected frames bigger without shrinking others on mobile */
+.gallery-grid .photo-card.is-feature:nth-child(n){grid-column:span 8!important}
+@media(max-width:640px){
+  .gallery-grid .photo-card.is-feature:nth-child(n){grid-column:span 4!important;margin-top:0}
+}
+
+/* Theyyam & Kavvai sunset: no photo tiny on mobile (min half-width) */
+@media(max-width:640px){
+  #album-theyyam .gallery-grid .photo-card:nth-child(n),
+  #album-kavvai-sunset .gallery-grid .photo-card:nth-child(n){grid-column:span 2!important;margin-top:0}
+  #album-theyyam .gallery-grid .photo-card.is-feature:nth-child(n),
+  #album-kavvai-sunset .gallery-grid .photo-card.is-feature:nth-child(n){grid-column:span 4!important}
+}

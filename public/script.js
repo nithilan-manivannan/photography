@@ -75,6 +75,9 @@
     ...bundled.map(([url,title,category],index) => ({url,title,category,featured:index===0,paired:false})),
     ...extra.map(photo => ({...photo,featured:false,paired:false}))
   ];
+  /* Kavvai sunset: make 02 and 10 visually larger */
+  const KAVVAI_BIG = new Set(['Kavvai sunset photograph 02','Kavvai sunset photograph 04','Kavvai sunset photograph 05','Kavvai sunset photograph 10']);
+
   /* Mark paired (diptych) cards */
   const PAIRED_TITLES = new Set([
     'Topslip diptych I · left','Topslip diptych I · right',
@@ -88,7 +91,7 @@
 
   /* Canonical collection order: canonical categories first (in ORDER
      sequence), then any extra (non-canonical) categories kept distinct */
-  const ORDER = ['Mysore Water','Madras Sky','Topslip','Street Studies','Mysore',
+  const ORDER = ['Theyyam','Kavvai sunset','Mysore Water','Madras Sky','Topslip','Street Studies','Mysore',
     'Portraits','Sky Studies','Poolside','1937 Vauxhall 14DX',
     'Mark II Ambassador','Soilside','Salem','Mangalore · 2025','Pollachi',
     'Pondicherry','Malleshwaram','After Hours'];
@@ -169,6 +172,7 @@
         const card = document.createElement('article');
         card.className = photo.paired ? 'photo-card is-paired' : 'photo-card';
         if (photo.paired) card.classList.add([...PAIRED_TITLES].indexOf(photo.title) % 2 ? 'pair-right' : 'pair-left');
+        if (KAVVAI_BIG.has(photo.title)) card.classList.add('is-feature');
         card.tabIndex = 0;
         card.setAttribute('role','button');
         card.setAttribute('aria-label',`View ${photo.title}, ${photo.category}`);
